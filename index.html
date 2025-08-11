@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Slider</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for star and navigation icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --text-color: #2d3748;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --bg-color: #f7fafc;
+            --nav-color: #a0aec0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--nav-color);
+        }
+
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-card {
+            flex-shrink: 0;
+            width: calc(100% / 1); /* Only one card visible at a time */
+            background-color: var(--card-bg);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px var(--card-shadow);
+            padding: 2rem;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Active card styling */
+        .testimonial-card.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .intern-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            color: #ffc107; /* Star rating color */
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .intern-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .intern-role {
+            font-size: 0.9rem;
+            color: var(--nav-color);
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: background 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .prev {
+            left: 1rem;
+        }
+
+        .next {
+            right: 1rem;
+        }
+
+        .pagination-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            margin: 0 5px;
+            background-color: var(--nav-color);
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+        }
+        
+        /* Media query for larger screens */
+        @media (min-width: 768px) {
+            .slider-container {
+                padding: 2rem 5rem;
+            }
+            .testimonial-card {
+                width: calc(100% / 2); /* Show two cards on desktop */
+            }
+            .testimonial-wrapper {
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+
+            .testimonial-card {
+                opacity: 1;
+                position: relative;
+            }
+
+            .nav-button, .pagination-dots {
+                display: none; /* Hide navigation and dots on desktop with multiple visible cards */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>What Our Interns Say</h1>
+            <h2>Hear from those who've experienced our programs</h2>
+        </header>
+
+        <div class="slider-container">
+            <div class="testimonial-wrapper">
+                <!-- Testimonial Card 1 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=A.K." alt="Ayesha Khan" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The mentorship here is fantastic. I learned so much in such a short amount of time and felt truly valued as part of the team. Highly recommend!"</p>
+                    <p class="intern-name">Ayesha Khan</p>
+                    <p class="intern-role">Web Developer Intern</p>
+                </div>
+
+                <!-- Testimonial Card 2 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=J.P." alt="John Perez" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"The projects were challenging and gave me hands-on experience with real-world problems. The team environment was collaborative and supportive."</p>
+                    <p class="intern-name">John Perez</p>
+                    <p class="intern-role">Software Engineering Intern</p>
+                </div>
+
+                <!-- Testimonial Card 3 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=S.L." alt="Sarah Lee" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"I really appreciated the flexibility and trust the company put in us. The experience prepared me perfectly for a full-time role after graduation."</p>
+                    <p class="intern-name">Sarah Lee</p>
+                    <p class="intern-role">UX/UI Design Intern</p>
+                </div>
+
+                <!-- Testimonial Card 4 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=M.C." alt="Mark Chen" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p class="review-text">"A great first internship experience. It provided a solid foundation in the industry, and the feedback was always constructive and helpful."</p>
+                    <p class="intern-name">Mark Chen</p>
+                    <p class="intern-role">Data Science Intern</p>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button class="nav-button prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-button next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="pagination-dots"></div>
+    </div>
+
+    <script>
+        const sliderContainer = document.querySelector('.slider-container');
+        const testimonialWrapper = document.querySelector('.testimonial-wrapper');
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const prevButton = document.querySelector('.prev');
+        const nextButton = document.querySelector('.next');
+        const dotsContainer = document.querySelector('.pagination-dots');
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        // Initialize slider with the first card visible
+        testimonials[currentSlide].classList.add('active');
+        
+        // Add pagination dots
+        testimonials.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+
+        const dots = document.querySelectorAll('.dot');
+        const cardWidth = testimonials[0].clientWidth;
+
+        // Function to update the slider position
+        function updateSlider() {
+             const offset = -currentSlide * 100;
+             testimonialWrapper.style.transform = `translateX(${offset}%)`;
+             testimonials.forEach((card, index) => {
+                if(index === currentSlide) {
+                    card.classList.add('active');
+                } else {
+                    card.classList.remove('active');
+                }
+             });
+             updateDots();
+        }
+
+        // Function to go to a specific slide
+        function goToSlide(index) {
+            currentSlide = index;
+            if (currentSlide < 0) {
+                currentSlide = testimonials.length - 1;
+            } else if (currentSlide >= testimonials.length) {
+                currentSlide = 0;
+            }
+            updateSlider();
+        }
+
+        // Function to update active dot
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Previous button click handler
+        prevButton.addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+            resetAutoSlide();
+        });
+
+        // Next button click handler
+        nextButton.addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+            resetAutoSlide();
+        });
+
+        // Optional: Auto-slide feature
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, 5000); // Change slide every 5 seconds
+        }
+
+        function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+
+        function resetAutoSlide() {
+            stopAutoSlide();
+            startAutoSlide();
+        }
+
+        // Pause on hover
+        sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+        sliderContainer.addEventListener('mouseleave', startAutoSlide);
+
+        // Optional: Touch/swipe support
+        let startX = 0;
+        let endX = 0;
+
+        sliderContainer.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        sliderContainer.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (diff > 50) { // Swiped left
+                goToSlide(currentSlide + 1);
+            } else if (diff < -50) { // Swiped right
+                goToSlide(currentSlide - 1);
+            }
+            resetAutoSlide();
+        });
+        
+        // Start the auto-slide on window load
+        window.addEventListener('load', () => {
+            if (window.innerWidth < 768) {
+                startAutoSlide();
+                // Initially show the first card and hide others
+                testimonials.forEach((card, index) => {
+                    if (index !== 0) {
+                        card.style.display = 'none';
+                    }
+                });
+            } else {
+                // For desktop, show all cards and hide nav buttons/dots
+                testimonials.forEach(card => card.style.display = 'flex');
+                prevButton.style.display = 'none';
+                nextButton.style.display = 'none';
+                dotsContainer.style.display = 'none';
+            }
+            window.addEventListener('resize', () => {
+                if (window.innerWidth < 768) {
+                    sliderContainer.style.overflow = 'hidden';
+                    testimonialWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    // testimonials.forEach((card, index) => {
+                    //     if (index !== currentSlide) {
+                    //         card.style.display = 'none';
+                    //     } else {
+                    //         card.style.display = 'flex';
+                    //     }
+                    // });
+                } else {
+                     sliderContainer.style.overflow = 'visible';
+                     testimonialWrapper.style.transform = 'translateX(0)';
+                     // testimonials.forEach(card => card.style.display = 'flex');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
