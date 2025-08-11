@@ -72,7 +72,7 @@
 
         .testimonial-card {
             flex-shrink: 0;
-            width: calc(100% / 1); /* Only one card visible at a time */
+            width: 100%; /* Ensure only one card is visible at a time */
             background-color: var(--card-bg);
             border-radius: 1rem;
             box-shadow: 0 10px 15px -3px var(--card-shadow);
@@ -83,19 +83,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            transition: opacity 0.5s ease-in-out;
-        }
-        
-        /* Active card styling */
-        .testimonial-card.active {
-            opacity: 1;
-            position: relative;
         }
 
         .intern-photo {
@@ -176,30 +163,6 @@
         .dot.active {
             background-color: var(--primary-color);
         }
-        
-        /* Media query for larger screens */
-        @media (min-width: 768px) {
-            .slider-container {
-                padding: 2rem 5rem;
-            }
-            .testimonial-card {
-                width: calc(100% / 2); /* Show two cards on desktop */
-            }
-            .testimonial-wrapper {
-                flex-wrap: nowrap;
-                justify-content: space-between;
-                gap: 2rem;
-            }
-
-            .testimonial-card {
-                opacity: 1;
-                position: relative;
-            }
-
-            .nav-button, .pagination-dots {
-                display: none; /* Hide navigation and dots on desktop with multiple visible cards */
-            }
-        }
     </style>
 </head>
 <body>
@@ -271,6 +234,36 @@
                     <p class="intern-name">Mark Chen</p>
                     <p class="intern-role">Data Science Intern</p>
                 </div>
+                
+                <!-- New Testimonial Card 5 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=E.W." alt="Emily Watson" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The team here is amazing and truly supportive. I was able to work on meaningful projects that will definitely help my future career."</p>
+                    <p class="intern-name">Emily Watson</p>
+                    <p class="intern-role">Full-Stack Developer Intern</p>
+                </div>
+                
+                <!-- New Testimonial Card 6 -->
+                <div class="testimonial-card">
+                    <img src="https://placehold.co/80x80/cccccc/333333?text=B.L." alt="Brian Lee" class="intern-photo">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"The experience was invaluable. The feedback loop was fast, and I was able to see the impact of my work almost immediately."</p>
+                    <p class="intern-name">Brian Lee</p>
+                    <p class="intern-role">Product Management Intern</p>
+                </div>
             </div>
 
             <!-- Navigation Buttons -->
@@ -293,10 +286,7 @@
         let currentSlide = 0;
         let slideInterval;
 
-        // Initialize slider with the first card visible
-        testimonials[currentSlide].classList.add('active');
-        
-        // Add pagination dots
+        // Add pagination dots and set up click handlers
         testimonials.forEach((_, index) => {
             const dot = document.createElement('span');
             dot.classList.add('dot');
@@ -308,19 +298,11 @@
         });
 
         const dots = document.querySelectorAll('.dot');
-        const cardWidth = testimonials[0].clientWidth;
-
+        
         // Function to update the slider position
         function updateSlider() {
              const offset = -currentSlide * 100;
              testimonialWrapper.style.transform = `translateX(${offset}%)`;
-             testimonials.forEach((card, index) => {
-                if(index === currentSlide) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
-                }
-             });
              updateDots();
         }
 
@@ -335,7 +317,7 @@
             updateSlider();
         }
 
-        // Function to update active dot
+        // Function to update the active pagination dot
         function updateDots() {
             dots.forEach((dot, index) => {
                 dot.classList.remove('active');
@@ -396,42 +378,8 @@
             resetAutoSlide();
         });
         
-        // Start the auto-slide on window load
-        window.addEventListener('load', () => {
-            if (window.innerWidth < 768) {
-                startAutoSlide();
-                // Initially show the first card and hide others
-                testimonials.forEach((card, index) => {
-                    if (index !== 0) {
-                        card.style.display = 'none';
-                    }
-                });
-            } else {
-                // For desktop, show all cards and hide nav buttons/dots
-                testimonials.forEach(card => card.style.display = 'flex');
-                prevButton.style.display = 'none';
-                nextButton.style.display = 'none';
-                dotsContainer.style.display = 'none';
-            }
-            window.addEventListener('resize', () => {
-                if (window.innerWidth < 768) {
-                    sliderContainer.style.overflow = 'hidden';
-                    testimonialWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
-                    // testimonials.forEach((card, index) => {
-                    //     if (index !== currentSlide) {
-                    //         card.style.display = 'none';
-                    //     } else {
-                    //         card.style.display = 'flex';
-                    //     }
-                    // });
-                } else {
-                     sliderContainer.style.overflow = 'visible';
-                     testimonialWrapper.style.transform = 'translateX(0)';
-                     // testimonials.forEach(card => card.style.display = 'flex');
-                }
-            });
-        });
-
+        // Start the auto-slide on page load
+        window.addEventListener('load', startAutoSlide);
     </script>
 </body>
 </html>
